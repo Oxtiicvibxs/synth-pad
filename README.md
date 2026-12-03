@@ -1,3 +1,7 @@
+![SynthPad Banner](synthpad-banner.jpg)
+
+
+
 # SynthPad :musical_note:
 
 An instant-loading **16-step browser beat maker & chiptune synth sequencer** built purely with the **Web Audio API** — zero audio sample files, zero frameworks, and zero login.
