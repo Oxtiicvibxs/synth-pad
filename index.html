@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynthPad — Browser Beat Maker &amp; Chiptune Sequencer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>SynthPad</h1>
+        <p class="subtitle">16-Step Chiptune Beat Maker &amp; Web Audio Synth</p>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button id="btn-play" class="btn btn-primary" title="Play / Stop (Space)">Play</button>
+
+      <label class="control-pill" for="bpm-slider">
+        <span>BPM</span>
+        <input type="range" id="bpm-slider" min="70" max="170" value="118" />
+        <strong id="bpm-value">118</strong>
+      </label>
+
+      <label class="control-pill" for="wave-select">
+        <span>Wave</span>
+        <select id="wave-select" aria-label="Synth waveform">
+          <option value="square" selected>Square</option>
+          <option value="sawtooth">Sawtooth</option>
+          <option value="triangle">Triangle</option>
+          <option value="sine">Sine</option>
+        </select>
+      </label>
+
+      <label class="control-pill" for="preset-select">
+        <span>Preset</span>
+        <select id="preset-select" aria-label="Beat preset">
+          <option value="cyber" selected>Cyber Drift</option>
+          <option value="boss">8-Bit Boss</option>
+          <option value="chill">Lo-Fi Chill</option>
+        </select>
+      </label>
+
+      <div class="btn-group">
+        <button id="btn-random" class="btn btn-accent" title="Generate a random musical beat">Randomize</button>
+        <button id="btn-clear" class="btn btn-danger" title="Clear all steps">Clear</button>
+        <button id="btn-share" class="btn" title="Copy shareable beat link">Share Link</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio">
+    <section class="visualizer-card" aria-label="Live audio spectrum">
+      <div class="visualizer-header">
+        <span>Live Output Visualizer</span>
+        <span id="status-msg" class="status-msg">Press Play or Spacebar to start</span>
+      </div>
+      <canvas id="viz-canvas" width="1100" height="110"></canvas>
+    </section>
+
+    <section class="sequencer-card" aria-label="16-step beat grid">
+      <div class="step-header">
+        <div class="track-label-spacer">Track</div>
+        <div id="step-numbers" class="step-numbers"></div>
+      </div>
+      <div id="grid-rows" class="grid-rows"></div>
+    </section>
+
+    <footer class="tips">
+      <span><strong>Click / Drag</strong> cells to toggle steps</span>
+      <span><strong>Spacebar</strong> Play / Stop</span>
+      <span><strong>M</strong> Mute selected track &bull; 100% Web Audio API (no samples needed)</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
